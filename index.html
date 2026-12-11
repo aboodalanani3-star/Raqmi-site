@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رقمي Raqmi | لوحات وأرقام مميزة في قطر</title>
+<meta name="claude:search" content="A cinematic, scroll-driven 3D launch page for a marketplace of special licence plates and phone numbers in Qatar, in Arabic and English. A lacquered Qatari plate on a mirror-black floor is filmed up close, spins, turns into a phone number, joins a wall of plates and gives way to gold credit coins.">
+<meta name="description" content="Raqmi (رقمي) is the marketplace for special licence plates and phone numbers in Qatar. List for free, post what you're looking for, and unlock the seller's contact with credits.">
+<meta name="theme-color" content="#12040a">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <svg viewBox="0 0 100 100" width="64" height="64"><use href="#mark"/></svg>
+  <div class="bar"><i id="loadbar"></i></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Raqmi">
+    <svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>
+    <span data-i="name">رقمي</span>
+  </a>
+  <nav class="links">
+    <a href="#how" data-i="navHow">كيف يعمل</a>
+    <a href="#credits" data-i="navCredits">الرصيد</a>
+    <a href="#requests" data-i="navReq">الطلبات</a>
+    <a class="only-m" href="https://app.raqmi.qa" data-i="open">افتح رقمي</a>
+  </nav>
+  <div class="actions">
+    <button id="lang" class="pill" type="button">English</button>
+    <a class="pill solid" href="https://app.raqmi.qa" data-i="open">افتح رقمي</a>
+    <button id="menu" class="pill menu" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <section id="story" aria-label="Raqmi">
+    <div class="stage">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+
+      <div class="chapter at-bottom" data-from="0" data-to="0.11">
+        <h1 class="big"><span class="line" data-i="c1a">كل رقم</span> <span class="line" data-i="c1b">له قصة.</span></h1>
+        <p data-i="c1p">اللوحات وأرقام الهواتف المميزة في قطر، في مكان واحد.</p>
+        <div class="cue" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="chapter" data-from="0.15" data-to="0.29">
+        <h2 class="big"><span class="line" data-i="c2a">لوحات مميزة.</span> <span class="line" data-i="c2b">بلا وسطاء.</span></h2>
+        <p data-i="c2p">لوحات خصوصي ونقل ودراجات نارية، من 3 إلى 6 أرقام. كل إعلان يُراجع بإثبات ملكية من مطراش قبل نشره.</p>
+      </div>
+      <div class="chapter" data-from="0.33" data-to="0.47">
+        <h2 class="big"><span class="line" data-i="c3a">وأرقام هواتف</span> <span class="line" data-i="c3b">لا تُنسى.</span></h2>
+        <p data-i="c3p">أرقام Ooredoo وVodafone المميزة، وتنتقل رسمياً لدى المشغل.</p>
+      </div>
+      <div class="chapter" data-from="0.51" data-to="0.66">
+        <h2 class="big"><span class="line" data-i="c4a">سوق كامل.</span> <span class="line" data-i="c4b">في جيبك.</span></h2>
+        <p data-i="c4p">تصفّح وابحث بالأرقام، أو انشر ما تبحث عنه ودع البائعين يأتون إليك.</p>
+      </div>
+      <div class="chapter" data-from="0.70" data-to="0.85">
+        <h2 class="big"><span class="line" data-i="c5a">ادفع فقط</span> <span class="line" data-i="c5b">حين تتواصل.</span></h2>
+        <p data-i="c5p">رصيد واحد = ريال واحد. النشر مجاني.</p>
+        <div class="coins-legend"><div><b class="num">5</b><span data-i="c5x">لكشف أي رقم</span></div><div><b class="num">20</b><span data-i="c5y">للوحات الثلاثية</span></div></div>
+      </div>
+      <div class="chapter at-bottom final" data-from="0.89" data-to="1.01">
+        <h2 class="wordmark" data-i="name">رقمي</h2>
+        <p data-i="c6p">رقمك المميز يبدأ هنا.</p>
+        <div class="cta">
+          <a class="btn gold" href="#download" data-i="get">حمّل التطبيق</a>
+          <a class="btn ghost" href="https://app.raqmi.qa" data-i="web">تصفّح على الويب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2 class="h" data-i="howT">ثلاث خطوات، بدون وسطاء</h2>
+      <ol class="steps">
+        <li class="reveal"><b class="num">1</b><h3 data-i="s1t">اعرض أو اطلب</h3><p data-i="s1p">أضف لوحتك أو رقم هاتفك مع إثبات الملكية من مطراش، أو انشر طلباً مثل «أي لوحة ثلاثية تبدأ وتنتهي بـ 7».</p></li>
+        <li class="reveal"><b class="num">2</b><h3 data-i="s2t">اكشف الرقم</h3><p data-i="s2p">وجدت ما يناسبك؟ اكشف رقم البائع أو المشتري برصيدك، ويبقى ظاهراً لك دائماً.</p></li>
+        <li class="reveal"><b class="num">3</b><h3 data-i="s3t">أتمم النقل رسمياً</h3><p data-i="s3p">تواصلا مباشرة وأتمّا التنازل عبر مطراش أو إدارة المرور، أو لدى المشغل لأرقام الهواتف.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="credits">
+    <div class="wrap">
+      <h2 class="h" data-i="crT">رصيد واحد = ريال واحد</h2>
+      <p class="lead" data-i="crP">ادفع فقط عندما تريد التواصل. لا اشتراكات ولا عمولة على البيع. أول شحن من 10 أرصدة، وبعدها من 5.</p>
+      <div class="prices">
+        <article class="price reveal"><b class="num">5</b><p data-i="p1">لكشف رقم أي لوحة من 4 أرقام أو أكثر، أو أي رقم هاتف</p></article>
+        <article class="price hot reveal"><b class="num">20</b><p data-i="p2">لكشف رقم صاحب لوحة ثلاثية، بيعاً أو طلباً</p></article>
+        <article class="price reveal"><b class="num">0</b><p data-i="p3">لنشر إعلان أو طلب</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="requests">
+    <div class="wrap split">
+      <div>
+        <h2 class="h" data-i="rqT">لا تجده؟ اطلبه</h2>
+        <p class="lead" data-i="rqP">انشر ما تبحث عنه وميزانيتك. يرى البائعون طلبك ويتواصلون معك، ويُظهر لك رقمي الإعلانات المطابقة فور نشرها.</p>
+      </div>
+      <div class="req reveal">
+        <span data-i="wants">يبحث عن</span>
+        <div class="mini-plate"><i>قطر<br>QATAR</i><b class="num">7?7</b></div>
+        <span data-i="budget">الميزانية حتى</span>
+        <b class="num amt">900,000</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="block final-block" id="download">
+    <div class="wrap center">
+      <svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><use href="#mark"/></svg>
+      <h2 class="h" data-i="dlT">حمّل رقمي</h2>
+      <p class="lead" data-i="dlP">قريباً على iPhone وAndroid، وعلى الويب الآن.</p>
+      <div class="cta">
+        <a class="btn store" href="#download" aria-disabled="true"><small data-i="soon">قريباً على</small><b>App Store</b></a>
+        <a class="btn store" href="#download" aria-disabled="true"><small data-i="soon">قريباً على</small><b>Google Play</b></a>
+        <a class="btn gold" href="https://app.raqmi.qa" data-i="web">تصفّح على الويب</a>
+      </div>
+      <p class="safety" data-i="safety">لا تدفع قبل الموافقة على التنازل في مطراش. رقمي منصة إعلانات وليست طرفاً في البيع.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-i="copy">© 2026 رقمي. جميع الحقوق محفوظة.</span>
+  <nav><a href="https://app.raqmi.qa/terms" data-i="terms">شروط الاستخدام</a><a href="https://app.raqmi.qa/privacy" data-i="privacy">الخصوصية</a></nav>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="22" fill="#8A1538"/>
+    <g transform="translate(8 8) scale(.84)">
+      <rect x="4" y="22" width="92" height="56" rx="10" fill="#fff"/>
+      <path d="M4 32a10 10 0 0 1 10-10h22l-5 5.6 5 5.6-5 5.6 5 5.6-5 5.6 5 5.6-5 5.6 5 5.6-5 5.6 5 5.6H14A10 10 0 0 1 4 68z" fill="#8A1538"/>
+      <rect x="4" y="22" width="92" height="56" rx="10" fill="none" stroke="#fff" stroke-width="3"/>
+      <text x="66" y="64" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="42" fill="#111">R</text>
+      <text x="20" y="56" text-anchor="middle" font-family="Readex Pro,sans-serif" font-weight="700" font-size="15" fill="#fff">ر</text>
+    </g>
+  </symbol>
+</svg>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
