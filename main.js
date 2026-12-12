@@ -24,7 +24,7 @@ document.querySelectorAll('a[href^="https://app.raqmi.qa"]').forEach((a) => {
 
 /* ---------------- Listing form ---------------- */
 // Raqmi's WhatsApp number in international format without '+', e.g. '97455550000'.
-const WHATSAPP = '';
+const WHATSAPP = '97455787657';
 
 const EN = {
   name: 'Raqmi', navHow: 'How it works', navCredits: 'Credits', navReq: 'Requests', open: 'Open Raqmi',
