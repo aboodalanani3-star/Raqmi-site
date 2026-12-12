@@ -22,7 +22,10 @@ document.querySelectorAll('a[href^="https://app.raqmi.qa"]').forEach((a) => {
   if (a.closest('.foot') || a.closest('#download')) a.remove(); else a.setAttribute('href', '#download');
 });
 
-/* ---------------- Language ---------------- */
+/* ---------------- Listing form ---------------- */
+// Raqmi's WhatsApp number in international format without '+', e.g. '97455550000'.
+const WHATSAPP = '';
+
 const EN = {
   name: 'Raqmi', navHow: 'How it works', navCredits: 'Credits', navReq: 'Requests', open: 'Open Raqmi',
   c1a: 'Every number', c1b: 'has a story.', c1p: "Qatar's special licence plates and phone numbers, in one place.",
@@ -43,6 +46,12 @@ const EN = {
   dlT: 'Get Raqmi', dlP: 'Coming soon to iPhone and Android. On the web now.', soon: 'Coming soon on',
   safety: 'Never pay before the transfer is approved in Metrash. Raqmi is a listings platform and is not a party to any sale.',
   copy: '© 2026 Raqmi. All rights reserved.', terms: 'Terms of use', privacy: 'Privacy',
+  navList: 'List yours', listFree: 'List for free', howBtn: 'How it works',
+  lsT: 'List your plate or number for free', lsP: 'Send the details and the Raqmi team will get in touch to publish your listing. Listing is free for individuals and dealers during launch.',
+  lsA: 'No commission on the sale', lsB: 'Ownership checked before publishing', lsC: 'Dealers: add all your plates at once',
+  fSell: 'Selling', fWant: 'Looking for', fDealer: 'Dealer', fType: 'Type', tPrivate: 'Private plate', tTransport: 'Transport plate', tBike: 'Motorbike plate', tPhone: 'Phone number',
+  fNum: 'Number', fPrice: 'Asking price or budget (QAR)', fName: 'Your name or showroom', fSend: 'Send on WhatsApp',
+  fNote: 'Opens WhatsApp with the message ready. Nothing is stored on this site.',
 };
 const AR = {};
 document.querySelectorAll('[data-i]').forEach((el) => { AR[el.dataset.i] = el.textContent; });
@@ -514,4 +523,30 @@ Promise.all([
   requestAnimationFrame(frame);
   setTimeout(() => document.body.classList.add('ready'), 350);
   loader?.addEventListener('transitionend', () => loader.remove(), { once: true });
+});
+
+/* ---------------- Listing form: hands off to WhatsApp ---------------- */
+const form = document.getElementById('listForm');
+form?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(form), err = document.getElementById('fErr');
+  const what = f.get('what'), type = f.get('type');
+  const num = String(f.get('number') || '').replace(/[^0-9*?]/g, '').replace(/\?/g, '*');
+  const en = lang === 'en';
+  const okNum = what === 'dealer' ? true
+    : type === 'phone' ? (what === 'want' ? /^[0-9*]{8}$/ : /^[3567][0-9]{7}$/).test(num)
+    : (what === 'want' ? /^[0-9*]{3,6}$/ : /^[1-9][0-9]{2,5}$/).test(num);
+  if (!okNum) { err.textContent = type === 'phone' ? (en ? 'Phone numbers have 8 digits.' : 'رقم الهاتف من 8 أرقام.') : (en ? 'Plates have 3 to 6 digits.' : 'اللوحات من 3 إلى 6 أرقام.'); return; }
+  if (!WHATSAPP) { err.textContent = en ? 'Listings open very soon.' : 'استقبال الإعلانات يبدأ قريباً جداً.'; return; }
+  err.textContent = '';
+  const label = (k) => (en ? EN[k] : AR[k]);
+  const typeKey = { private: 'tPrivate', transport: 'tTransport', motorbike: 'tBike', phone: 'tPhone' }[type];
+  const lines = [
+    `Raqmi · ${label({ sell: 'fSell', want: 'fWant', dealer: 'fDealer' }[what])}`,
+    `${label('fType')}: ${label(typeKey)}`,
+    num && `${label('fNum')}: ${num}`,
+    f.get('price') && `${label('fPrice')}: ${String(f.get('price')).replace(/\D/g, '')}`,
+    f.get('name') && `${label('fName')}: ${String(f.get('name')).trim()}`,
+  ].filter(Boolean);
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
 });

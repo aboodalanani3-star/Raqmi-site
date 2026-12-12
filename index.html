@@ -31,6 +31,7 @@
     <a href="#how" data-i="navHow">كيف يعمل</a>
     <a href="#credits" data-i="navCredits">الرصيد</a>
     <a href="#requests" data-i="navReq">الطلبات</a>
+    <a href="#list" data-i="navList">أضف إعلانك</a>
     <a class="only-m" href="https://app.raqmi.qa" data-i="open">افتح رقمي</a>
   </nav>
   <div class="actions">
@@ -72,10 +73,45 @@
         <h2 class="wordmark" data-i="name">رقمي</h2>
         <p data-i="c6p">رقمك المميز يبدأ هنا.</p>
         <div class="cta">
-          <a class="btn gold" href="#download" data-i="get">حمّل التطبيق</a>
-          <a class="btn ghost" href="https://app.raqmi.qa" data-i="web">تصفّح على الويب</a>
+          <a class="btn gold" href="#list" data-i="listFree">أضف إعلانك مجاناً</a>
+          <a class="btn ghost" href="#how" data-i="howBtn">كيف يعمل</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="list">
+    <div class="wrap split">
+      <div>
+        <h2 class="h" data-i="lsT">أضف لوحتك أو رقمك مجاناً</h2>
+        <p class="lead" data-i="lsP">أرسل التفاصيل وسيتواصل معك فريق رقمي لنشر إعلانك. النشر مجاني للأفراد والمعارض في فترة الإطلاق.</p>
+        <ul class="perks">
+          <li data-i="lsA">بدون عمولة على البيع</li>
+          <li data-i="lsB">مراجعة الملكية قبل النشر</li>
+          <li data-i="lsC">للمعارض: أضف كل لوحاتك دفعة واحدة</li>
+        </ul>
+      </div>
+      <form id="listForm" class="lform reveal" novalidate>
+        <div class="seg" role="radiogroup" aria-label="What">
+          <label><input type="radio" name="what" value="sell" checked><span data-i="fSell">أبيع</span></label>
+          <label><input type="radio" name="what" value="want"><span data-i="fWant">أبحث عن</span></label>
+          <label><input type="radio" name="what" value="dealer"><span data-i="fDealer">معرض</span></label>
+        </div>
+        <label class="fld"><span data-i="fType">النوع</span>
+          <select name="type">
+            <option value="private" data-i="tPrivate">لوحة خصوصي</option>
+            <option value="transport" data-i="tTransport">لوحة نقل</option>
+            <option value="motorbike" data-i="tBike">لوحة دراجة نارية</option>
+            <option value="phone" data-i="tPhone">رقم هاتف</option>
+          </select>
+        </label>
+        <label class="fld"><span data-i="fNum">الرقم</span><input name="number" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="974"></label>
+        <label class="fld"><span data-i="fPrice">السعر المطلوب أو الميزانية (ر.ق)</span><input name="price" inputmode="numeric" autocomplete="off" maxlength="9"></label>
+        <label class="fld"><span data-i="fName">الاسم أو اسم المعرض</span><input name="name" autocomplete="name" maxlength="60"></label>
+        <p class="ferr" id="fErr" role="alert"></p>
+        <button class="btn gold" type="submit" data-i="fSend">أرسل عبر واتساب</button>
+        <p class="fnote" data-i="fNote">يفتح واتساب برسالة جاهزة، ولا نحفظ بياناتك على الموقع.</p>
+      </form>
     </div>
   </section>
 

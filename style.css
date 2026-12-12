@@ -185,3 +185,23 @@ main { position: relative; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
 }
+
+/* ---- listing form ---- */
+#list { background: radial-gradient(70% 60% at 80% 40%, rgba(138, 21, 56, .35), transparent 70%), var(--night); }
+.perks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; color: var(--sand); }
+.perks li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 12px; border-radius: 50%; background: var(--gold-l); vertical-align: middle; }
+.lform { display: grid; gap: 14px; padding: 28px; border-radius: 28px; background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); border: 1px solid rgba(241, 208, 138, .2); box-shadow: 0 60px 120px -60px rgba(0,0,0,.9); }
+.lform .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.3); }
+.lform .seg label { position: relative; }
+.lform .seg input { position: absolute; opacity: 0; inset: 0; }
+.lform .seg span { display: grid; place-items: center; min-height: 44px; border-radius: 10px; color: var(--mute); font-size: 15px; cursor: pointer; transition: background .25s, color .25s; }
+.lform .seg input:checked + span { background: var(--ink); color: var(--maroon); font-weight: 500; }
+.lform .seg input:focus-visible + span { outline: 2px solid var(--gold-l); }
+.fld { display: grid; gap: 6px; font-size: 13px; color: var(--mute); }
+.fld input, .fld select { min-height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.35); color: var(--ink); font: 400 17px "Readex Pro", sans-serif; }
+.fld input[name="number"] { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 26px; letter-spacing: .06em; direction: ltr; }
+.fld input:focus, .fld select:focus { outline: none; border-color: var(--gold-l); }
+.fld select option { background: #1a050c; }
+.ferr { margin: 0; min-height: 1.2em; color: #ffb4b4; font-size: 14px; }
+.fnote { margin: 0; color: var(--mute); font-size: 12px; text-align: center; }
+.lform .btn { width: 100%; border: 0; cursor: pointer; font: 500 16px "Readex Pro", sans-serif; }
